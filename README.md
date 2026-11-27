@@ -1,3 +1,9 @@
+> **CouchNight Android** — a fork of Silo's Android app ([Silo-Server/silo-android](https://github.com/Silo-Server/silo-android)).
+> CouchNight is not affiliated with or endorsed by Silo Media L.L.C.
+> In this fork both apps (phone + TV) use the application ID `net.couchnight.app`, so CouchNight installs beside the official Silo app.
+> Fork-specific changes are listed in [CHANGES-FROM-UPSTREAM.md](CHANGES-FROM-UPSTREAM.md); branded assets still to replace are in [BRANDING-ASSETS.md](BRANDING-ASSETS.md).
+> The upstream README follows unchanged.
+
 # Silo Android
 
 Android **phone** and **Android TV** clients for the [Silo](https://github.com/Silo-Server/silo-server) self-hosted media server — stream and download your movies, shows, music, audiobooks, and ebooks, with quality-aware playback and multi-server/multi-profile support.
