@@ -2,11 +2,11 @@
 <paths xmlns:android="http://schemas.android.com/apk/res/android">
     <external-path
         name="silo_downloads"
-        path="Download/Silo/" />
+        path="Download/CouchNight/" />
     <external-path
         name="silo_movies"
-        path="Movies/Silo/" />
+        path="Movies/CouchNight/" />
     <external-path
         name="silo_music"
-        path="Music/Silo/" />
+        path="Music/CouchNight/" />
 </paths>

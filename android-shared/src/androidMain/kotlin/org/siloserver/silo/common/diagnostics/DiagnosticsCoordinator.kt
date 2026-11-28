@@ -284,7 +284,7 @@ class DefaultDiagnosticsCoordinator(
         }
         scheduleHostedDeletionDrain()
         val selectedDestination = runCatching { settings.destinationKind() }
-            .getOrDefault(DiagnosticsDestinationKind.HOSTED)
+            .getOrDefault(DEFAULT_DIAGNOSTICS_DESTINATION)
         val resolved = runCatching { identity.resolve(requirePersistentCapture = true) }.getOrNull()
         try {
             capture.reconcileStoredEvidence()

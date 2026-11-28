@@ -123,7 +123,8 @@ class DiagnosticsSettingsStoreTest {
             consentNoticeVersion = 1,
         )
 
-        assertEquals(DiagnosticsDestinationKind.HOSTED, store.destinationKind())
+        // CouchNight: the default follows HOSTED_DIAGNOSTICS_OFFERED (self-hosted while it is false).
+        assertEquals(DEFAULT_DIAGNOSTICS_DESTINATION, store.destinationKind())
         store.setDestinationKind(DiagnosticsDestinationKind.SELF_HOSTED)
         assertEquals(DiagnosticsDestinationKind.SELF_HOSTED, store.destinationKind())
         store.cacheHostedCapabilities(capabilities)

@@ -185,11 +185,11 @@ class DiagnosticsSettingsStore(
     suspend fun debugLogging(): Boolean =
         dataStore.data.first()[DEBUG_LOGGING_KEY] ?: false
 
-    /** Hosted collection is the device default; self-hosted remains an explicit compatibility choice. */
+    /** Upstream: hosted collection is the device default. CouchNight: see [DEFAULT_DIAGNOSTICS_DESTINATION]. */
     suspend fun destinationKind(): DiagnosticsDestinationKind =
         dataStore.data.first()[DESTINATION_KIND_KEY]
             ?.let { raw -> DiagnosticsDestinationKind.entries.firstOrNull { it.name == raw } }
-            ?: DiagnosticsDestinationKind.HOSTED
+            ?: DEFAULT_DIAGNOSTICS_DESTINATION
 
     /**
      * Fail-closed send-time policy check. Callers perform this while holding
@@ -203,7 +203,7 @@ class DiagnosticsSettingsStore(
         val preferences = dataStore.data.first()
         val destination = preferences[DESTINATION_KIND_KEY]
             ?.let { raw -> DiagnosticsDestinationKind.entries.firstOrNull { it.name == raw } }
-            ?: DiagnosticsDestinationKind.HOSTED
+            ?: DEFAULT_DIAGNOSTICS_DESTINATION
         if (destination != binding.destinationKind) return false
         val erasures = decodeErasureIndex(preferences[ERASURE_INDEX_KEY]) ?: return false
         if (binding.binding in erasures.bindings) return false

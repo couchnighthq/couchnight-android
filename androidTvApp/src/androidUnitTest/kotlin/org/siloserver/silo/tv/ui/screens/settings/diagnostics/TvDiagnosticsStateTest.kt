@@ -4,6 +4,7 @@ import org.siloserver.silo.common.diagnostics.DiagnosticsAvailabilityUi
 import org.siloserver.silo.common.diagnostics.DiagnosticsConsentMode
 import org.siloserver.silo.common.diagnostics.DiagnosticsDestinationKind
 import org.siloserver.silo.common.diagnostics.DiagnosticsPrompt
+import org.siloserver.silo.common.diagnostics.HOSTED_DIAGNOSTICS_OFFERED
 import org.siloserver.silo.common.diagnostics.DiagnosticsReportSummary
 import org.siloserver.silo.common.diagnostics.DiagnosticsUiState
 import org.siloserver.silo.common.diagnostics.PendingReportStatus
@@ -30,8 +31,12 @@ class TvDiagnosticsStateTest {
 
     @Test
     fun bothDestinationsAreOfferedInHostedFirstOrder() {
+        // CouchNight: hosted is listed only while HOSTED_DIAGNOSTICS_OFFERED is true.
         assertEquals(
-            listOf(DiagnosticsDestinationKind.HOSTED, DiagnosticsDestinationKind.SELF_HOSTED),
+            listOfNotNull(
+                DiagnosticsDestinationKind.HOSTED.takeIf { HOSTED_DIAGNOSTICS_OFFERED },
+                DiagnosticsDestinationKind.SELF_HOSTED,
+            ),
             TvDiagnosticsDestinations,
         )
         assertEquals(

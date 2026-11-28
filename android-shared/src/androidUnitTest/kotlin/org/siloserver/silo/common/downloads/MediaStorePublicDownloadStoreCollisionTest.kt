@@ -147,8 +147,8 @@ class MediaStorePublicDownloadStoreCollisionTest {
     }
 
     companion object {
-        private const val ENCODED_QUESTION_PATH = "Download/Silo/~Pw/prof/42/"
-        private const val VIDEO_SLOT_PATH = "Movies/Silo/srv/prof/4/"
-        private const val VIDEO_SIBLING_PATH = "Movies/Silo/srv/prof/5/"
+        private const val ENCODED_QUESTION_PATH = "Download/CouchNight/~Pw/prof/42/"
+        private const val VIDEO_SLOT_PATH = "Movies/CouchNight/srv/prof/4/"
+        private const val VIDEO_SIBLING_PATH = "Movies/CouchNight/srv/prof/5/"
     }
 }

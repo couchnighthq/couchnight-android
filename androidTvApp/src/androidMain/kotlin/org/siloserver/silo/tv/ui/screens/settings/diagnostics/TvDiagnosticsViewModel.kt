@@ -9,6 +9,7 @@ import org.siloserver.silo.common.diagnostics.DiagnosticsConsentMode
 import org.siloserver.silo.common.diagnostics.DiagnosticsDestinationKind
 import org.siloserver.silo.common.diagnostics.DiagnosticsPrompt
 import org.siloserver.silo.common.diagnostics.DiagnosticsUiState
+import org.siloserver.silo.common.diagnostics.OFFERED_DIAGNOSTICS_DESTINATIONS
 import org.siloserver.silo.common.diagnostics.diagnosticsAvailabilityTitle
 import org.siloserver.silo.common.diagnostics.diagnosticsConsentTitle
 import org.siloserver.silo.common.diagnostics.diagnosticsReportTypeTitle
@@ -63,11 +64,8 @@ fun tvDiagnosticsScreenModel(state: DiagnosticsUiState): TvDiagnosticsScreenMode
 internal fun tvDiagnosticsStatusTitle(availability: DiagnosticsAvailabilityUi): Int =
     diagnosticsAvailabilityTitle(availability)
 
-/** The two destinations, in the order the picker offers them. */
-internal val TvDiagnosticsDestinations: List<DiagnosticsDestinationKind> = listOf(
-    DiagnosticsDestinationKind.HOSTED,
-    DiagnosticsDestinationKind.SELF_HOSTED,
-)
+/** The destinations, in the order the picker offers them (CouchNight: hosted is not offered). */
+internal val TvDiagnosticsDestinations: List<DiagnosticsDestinationKind> = OFFERED_DIAGNOSTICS_DESTINATIONS
 
 @StringRes
 internal fun tvDiagnosticsDestinationTitle(kind: DiagnosticsDestinationKind): Int = when (kind) {

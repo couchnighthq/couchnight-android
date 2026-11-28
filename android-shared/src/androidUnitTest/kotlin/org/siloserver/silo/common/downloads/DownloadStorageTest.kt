@@ -474,7 +474,7 @@ class DownloadStorageTest {
         // plural spelling, which MediaProvider rejects outright, so ebook
         // downloads failed permanently on API 29+ while the test stayed green.
         assertEquals(
-            "Download/Silo/srv1/profA/42/",
+            "Download/CouchNight/srv1/profA/42/",
             mediaStoreRelativePath(PublicDownloadCollection.Downloads, listOf("srv1", "profA"), 42),
         )
     }
@@ -489,7 +489,7 @@ class DownloadStorageTest {
 
         assertFalse(path.contains("../server"))
         assertFalse(path.contains("profile/name"))
-        assertTrue(path.startsWith("Download/Silo/"))
+        assertTrue(path.startsWith("Download/CouchNight/"))
         assertTrue(path.endsWith("/42/"))
     }
 
@@ -501,7 +501,7 @@ class DownloadStorageTest {
             PublicDownloadCollection.Downloads,
             listOf("_", "profile_name"),
         )
-        assertEquals("Download/Silo/\\_/profile\\_name/%", pattern)
+        assertEquals("Download/CouchNight/\\_/profile\\_name/%", pattern)
     }
 
     @Test
@@ -513,7 +513,7 @@ class DownloadStorageTest {
 
         assertFalse(pattern.contains("server%"))
         assertFalse(pattern.contains("profile\\name"))
-        assertNotEquals("Download/Silo/server\\%/profile\\\\name/%", pattern)
+        assertNotEquals("Download/CouchNight/server\\%/profile\\\\name/%", pattern)
     }
 
     private companion object {

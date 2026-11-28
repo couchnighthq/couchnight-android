@@ -30,6 +30,21 @@ enum class DiagnosticsDestinationKind(
     SELF_HOSTED(allowsAutomaticUpload = true, defaultRetentionDays = 7),
 }
 
+/**
+ * CouchNight fork: Silo's hosted diagnostics service (diagnostics.siloserver.org) is not offered.
+ * While false, reports go only to the user's own server: it is the default destination and the
+ * settings pickers list no other choice. Set to true to restore upstream behaviour.
+ */
+const val HOSTED_DIAGNOSTICS_OFFERED = false
+
+/** The destination used until the user picks one. Upstream default: [DiagnosticsDestinationKind.HOSTED]. */
+val DEFAULT_DIAGNOSTICS_DESTINATION: DiagnosticsDestinationKind =
+    if (HOSTED_DIAGNOSTICS_OFFERED) DiagnosticsDestinationKind.HOSTED else DiagnosticsDestinationKind.SELF_HOSTED
+
+/** The destinations the settings pickers offer, in upstream order (hosted first). */
+val OFFERED_DIAGNOSTICS_DESTINATIONS: List<DiagnosticsDestinationKind> =
+    DiagnosticsDestinationKind.entries.filter { it != DiagnosticsDestinationKind.HOSTED || HOSTED_DIAGNOSTICS_OFFERED }
+
 const val HOSTED_DIAGNOSTICS_COLLECTOR_ID = "silo-public-diagnostics-v1"
 const val HOSTED_DIAGNOSTICS_RETENTION_DAYS = 30
 
