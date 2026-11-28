@@ -970,7 +970,7 @@ class MediaStorePublicDownloadStore(context: Context) : PublicDownloadStore {
         val selection = "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ? ESCAPE '\\'"
         var total = 0L
         PublicDownloadCollection.entries.forEach { collection ->
-            resolver.query(collection.contentUri(), projection, selection, arrayOf("${collection.relativeRoot}/Silo/%"), null)?.use { cursor ->
+            resolver.query(collection.contentUri(), projection, selection, arrayOf("${collection.relativeRoot}/$PUBLIC_DOWNLOAD_FOLDER/%"), null)?.use { cursor ->
                 while (cursor.moveToNext()) total += cursor.getLong(0)
             }
         }
@@ -1072,7 +1072,7 @@ fun mediaStoreRelativePath(
     collection: PublicDownloadCollection,
     scope: List<String>,
     fileId: Int,
-): String = "${collection.relativeRoot}/Silo/" +
+): String = "${collection.relativeRoot}/$PUBLIC_DOWNLOAD_FOLDER/" +
     (scope + fileId.toString()).joinToString(separator = "/", postfix = "/") { safePathSegment(it) }
 
 internal fun mediaStoreRelativePathPrefix(
@@ -1080,13 +1080,16 @@ internal fun mediaStoreRelativePathPrefix(
     scope: List<String>,
 ): String = buildString {
     append(collection.relativeRoot)
-    append("/Silo/")
+    append("/$PUBLIC_DOWNLOAD_FOLDER/")
     scope.forEach { segment ->
         append(escapeMediaStoreLike(safePathSegment(segment)))
         append('/')
     }
     append('%')
 }
+
+/** CouchNight fork: the app's folder under Download, Movies and Music (upstream: "Silo"). */
+internal const val PUBLIC_DOWNLOAD_FOLDER = "CouchNight"
 
 internal fun escapeMediaStoreLike(value: String): String =
     value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
@@ -1097,7 +1100,7 @@ private fun legacyMediaStoreRelativePath(
     fileId: Int,
 ): String? {
     if (!scope.all(::isLegacyMediaStoreSegment)) return null
-    return "${collection.relativeRoot}/Silo/${scope.joinToString("/")}/$fileId/"
+    return "${collection.relativeRoot}/$PUBLIC_DOWNLOAD_FOLDER/${scope.joinToString("/")}/$fileId/"
 }
 
 private fun mediaStorePathCandidates(
@@ -1120,7 +1123,7 @@ private fun mediaStorePrefixCandidates(
     val legacy = if (scope.all(::isLegacyMediaStoreSegment)) {
         buildString {
             append(collection.relativeRoot)
-            append("/Silo/")
+            append("/$PUBLIC_DOWNLOAD_FOLDER/")
             scope.forEach { segment ->
                 append(escapeMediaStoreLike(segment))
                 append('/')
@@ -1145,15 +1148,15 @@ fun legacyPublicCollectionRoots(): Map<PublicDownloadCollection, File> =
     mapOf(
         PublicDownloadCollection.Downloads to File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-            "Silo",
+            PUBLIC_DOWNLOAD_FOLDER,
         ),
         PublicDownloadCollection.Video to File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES),
-            "Silo",
+            PUBLIC_DOWNLOAD_FOLDER,
         ),
         PublicDownloadCollection.Audio to File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC),
-            "Silo",
+            PUBLIC_DOWNLOAD_FOLDER,
         ),
     )
 

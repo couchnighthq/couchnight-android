@@ -45,6 +45,7 @@ import org.siloserver.silo.android.ui.theme.Spacing
 import org.siloserver.silo.common.diagnostics.DiagnosticsAvailabilityUi
 import org.siloserver.silo.common.diagnostics.DiagnosticsConsentMode
 import org.siloserver.silo.common.diagnostics.DiagnosticsDestinationKind
+import org.siloserver.silo.common.diagnostics.OFFERED_DIAGNOSTICS_DESTINATIONS
 import org.siloserver.silo.model.diagnostics.DiagnosticsReportType
 import org.siloserver.silo.common.diagnostics.DiagnosticsUiState
 import org.siloserver.silo.common.diagnostics.TimedCaptureStatus
@@ -114,7 +115,7 @@ internal fun DiagnosticsSettingsContent(
     val consentOptions = DiagnosticsConsentMode.entries
         .filter { it != DiagnosticsConsentMode.ALWAYS || state.allowsAutomaticUpload }
     val captureActive = state.timedCapture.status == TimedCaptureStatus.ACTIVE
-    val destinationLabels = DiagnosticsDestinationKind.entries.associateWith { destinationLabel(it) }
+    val destinationLabels = OFFERED_DIAGNOSTICS_DESTINATIONS.associateWith { destinationLabel(it) }
     SettingsPageScaffold(title = stringResource(CommonR.string.settings_diagnostics), onBackClick = onBackClick) {
         item(key = "state") {
             SettingsSection(
@@ -127,7 +128,7 @@ internal fun DiagnosticsSettingsContent(
                 )
                 SettingsNavigationRow(
                     label = stringResource(CommonR.string.diagnostics_row_destination),
-                    value = destinationLabels.getValue(state.destinationKind),
+                    value = destinationLabel(state.destinationKind),
                 )
             }
         }
@@ -146,10 +147,10 @@ internal fun DiagnosticsSettingsContent(
             ) {
                 SettingsIndexedDropdownRow(
                     label = stringResource(CommonR.string.diagnostics_row_sendReportsTo),
-                    value = destinationLabels.getValue(state.destinationKind),
+                    value = destinationLabel(state.destinationKind),
                     options = destinationLabels.values.toList(),
-                    selectedIndex = DiagnosticsDestinationKind.entries.indexOf(state.destinationKind),
-                    onIndexSelected = { onDestinationChanged(DiagnosticsDestinationKind.entries[it]) },
+                    selectedIndex = OFFERED_DIAGNOSTICS_DESTINATIONS.indexOf(state.destinationKind),
+                    onIndexSelected = { onDestinationChanged(OFFERED_DIAGNOSTICS_DESTINATIONS[it]) },
                 )
                 SettingsSwitchRow(
                     label = stringResource(CommonR.string.diagnostics_row_debugLogging),
