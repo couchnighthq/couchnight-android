@@ -29,24 +29,25 @@ class TvLauncherIconAssetsTest {
         assertEquals(0, foreground.alphaAt(foreground.width / 2, foreground.height - 1), "Bottom edge should be transparent.")
         assertEquals(0, foreground.alphaAt(0, foreground.height / 2), "Left edge should be transparent.")
         assertEquals(0, foreground.alphaAt(foreground.width - 1, foreground.height / 2), "Right edge should be transparent.")
+        // CouchNight: the play mark is solid, so its centre is opaque (Silo's mark had a hole there).
         assertEquals(
-            0,
+            255,
             foreground.alphaAt(foreground.width / 2, foreground.height / 2),
-            "The adaptive foreground should be mark-only, not a centered opaque square tile.",
+            "The adaptive foreground should carry the solid CouchNight play mark at its centre.",
         )
 
         val bounds = foreground.opaqueBounds()
         assertTrue(
-            bounds.minX in 170..185 && bounds.maxX in 245..265,
+            bounds.minX in 85..115 && bounds.maxX in 315..345,
             "Opaque mark should stay centered horizontally inside the adaptive safe zone: $bounds",
         )
         assertTrue(
-            bounds.minY in 80..100 && bounds.maxY in 330..355,
+            bounds.minY in 85..115 && bounds.maxY in 315..345,
             "Opaque mark should stay vertically inset inside the adaptive safe zone: $bounds",
         )
         assertTrue(
-            bounds.width in 70..100 && bounds.height in 240..275,
-            "Adaptive foreground should contain a tall Silo mark, not a full tile: $bounds",
+            bounds.width in 200..260 && bounds.height in 200..260,
+            "Adaptive foreground should contain the CouchNight mark inside the safe zone, not a full tile: $bounds",
         )
     }
 
@@ -71,7 +72,7 @@ class TvLauncherIconAssetsTest {
     }
 
     @Test
-    fun legacyTvLauncherIconContainsCenteredColorSiloMark() {
+    fun legacyTvLauncherIconContainsCenteredColorMark() {
         val icon = ImageIO.read(File("src/androidMain/res/mipmap-xxxhdpi/ic_launcher.png"))
         val accentPixels = buildList {
             for (y in 0 until icon.height) {
@@ -115,25 +116,26 @@ class TvLauncherIconAssetsTest {
             for (y in 0 until banner.height) {
                 for (x in 0 until banner.width) {
                     val rgb = banner.getRGB(x, y)
-                    if (rgb.red() > 230 && rgb.green() > 230 && rgb.blue() > 230) {
+                    // CouchNight's wordmark is cream (#FFF1DC) and amber, not pure white.
+                    if (rgb.red() > 230 && rgb.green() > 215 && rgb.blue() > 180) {
                         add(x to y)
                     }
                 }
             }
         }
-        assertTrue(wordmarkPixels.size > 500, "TV banner must retain the white Silo wordmark.")
+        assertTrue(wordmarkPixels.size > 300, "TV banner must retain the cream CouchNight wordmark.")
         val wordmarkBounds = wordmarkPixels.pixelBounds()
         assertTrue(
             wordmarkBounds.minX >= 70 && wordmarkBounds.maxX <= 249,
-            "White wordmark must remain inside Fire TV's centered square crop: $wordmarkBounds",
+            "Wordmark must remain inside Fire TV's centered square crop: $wordmarkBounds",
         )
         assertTrue(
             wordmarkBounds.width in 40..180 && wordmarkBounds.height in 10..90,
-            "White wordmark must retain a complete, readable shape: $wordmarkBounds",
+            "Wordmark must retain a complete, readable shape: $wordmarkBounds",
         )
         assertTrue(
             wordmarkBounds.width * wordmarkBounds.height >= 500,
-            "White wordmark bounds must not collapse to a small or fragmented mark: $wordmarkBounds",
+            "Wordmark bounds must not collapse to a small or fragmented mark: $wordmarkBounds",
         )
     }
 
@@ -151,7 +153,7 @@ class TvLauncherIconAssetsTest {
             }
         }
 
-        assertTrue(accentPixels.size > 100, "TV banner must retain the colorful Silo mark.")
+        assertTrue(accentPixels.size > 100, "TV banner must retain the colorful CouchNight mark.")
         val minX = accentPixels.minOf { it.first }
         val maxX = accentPixels.maxOf { it.first }
         assertTrue(minX >= 70 && maxX <= 250, "Color mark must fit inside Fire TV's centered square crop.")

@@ -56,4 +56,17 @@ and re-sync. On an upstream merge, take upstream's copies and re-run the sync.
 
 ## Fork-only files (not in upstream)
 - `CHANGES-FROM-UPSTREAM.md` — this file.
-- `BRANDING-ASSETS.md` — inventory of Silo-branded icons, banners, logos and colours to replace.
+- `BRANDING-ASSETS.md` — branding slot checklist (replaced / pending).
+
+## Branding pass (2026-11-27)
+Artwork replaced in place (same paths, names, sizes, PNG modes); see `BRANDING-ASSETS.md` for each slot.
+- `androidApp|androidTvApp/src/androidMain/res/mipmap-*/ic_launcher.png`, `ic_launcher_foreground.png` — CouchNight icon.
+- `androidApp|androidTvApp/src/androidMain/res/mipmap-*/ic_launcher_monochrome.png` — added (themed icon).
+- `androidApp|androidTvApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml` — added `<monochrome>` layer.
+- `androidApp|androidTvApp/src/androidMain/res/values/colors.xml` — `silo_icon_background` → `#FF1B0C35`.
+- `androidTvApp/src/androidMain/res/drawable/tv_banner.png` — CouchNight banner.
+- `androidApp/src/androidMain/res/drawable/silo_wordmark.png`, `androidTvApp/.../drawable/silo_wordmark.xml`, `silo_mark.xml` — CouchNight lockup / mark.
+- `android-shared/src/androidMain/res/drawable-nodpi/silo_project_icon.png`, `assets/icon.png` — CouchNight icon tile.
+- `androidApp/src/androidMain/res/drawable-*/ic_stat_couchnight.png` — added notification icon.
+- `androidApp/.../push/PushNotificationPresenter.kt` — small icon → `R.drawable.ic_stat_couchnight` (upstream used the launcher mipmap).
+- `androidTvApp/src/androidUnitTest/.../ui/theme/TvLauncherIconAssetsTest.kt` — Silo-geometry assertions (tall mark with hollow centre, pure-white wordmark) changed to the CouchNight art (solid play mark, cream wordmark); Fire TV safe-area and opacity checks unchanged.

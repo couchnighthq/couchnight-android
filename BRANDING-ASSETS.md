@@ -1,40 +1,44 @@
-# Branding assets (Silo branding still present)
+# Branding assets
 
-Pass 1 did not replace any image, icon, logo or colour. Everything below still carries Silo
-branding and needs a CouchNight replacement. Paths are relative to the repo root.
+Status after the branding pass (2026-11-27). Every slot keeps upstream's path, file name, pixel size
+and PNG mode (RGB vs RGBA); only the contents changed. Source art: `~/couchnight/brand/generated/`
+(icon-master-1024, mark-cutout, mark silhouette, wordmark.svg, lockup-stacked). Paths are relative
+to the repo root. **UNBUILT**: verified statically only (XML parses, PNG sizes/modes match upstream).
 
-## Launcher icons (phone, `androidApp`)
-- `androidApp/src/androidMain/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png` — legacy (pre-API 26) launcher icon, 5 densities.
-- `androidApp/src/androidMain/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher_foreground.png` — adaptive-icon foreground layer, 5 densities.
-- `androidApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml` — adaptive icon definition (background `@color/silo_icon_background`, foreground above).
+## Launcher icons (phone, `androidApp`) — DONE
+- [x] `androidApp/src/androidMain/res/mipmap-{mdpi..xxxhdpi}/ic_launcher.png` — 48–192 px opaque RGB square, from icon-master-1024.
+- [x] `androidApp/src/androidMain/res/mipmap-{mdpi..xxxhdpi}/ic_launcher_foreground.png` — 108–432 px RGBA, 3D mark cutout on transparent, ~62/108 of the canvas.
+- [x] `androidApp/src/androidMain/res/mipmap-{mdpi..xxxhdpi}/ic_launcher_monochrome.png` — NEW, themed-icon (Android 13+) silhouette.
+- [x] `androidApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml` — added `<monochrome>`; background still `@color/silo_icon_background`.
+- Upstream has no `ic_launcher_round`; none added (adaptive icon covers API 26+).
 
-## Launcher icons (TV, `androidTvApp`)
-- `androidTvApp/src/androidMain/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher.png` — legacy launcher icon, 5 densities.
-- `androidTvApp/src/androidMain/res/mipmap-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}/ic_launcher_foreground.png` — adaptive-icon foreground layer, 5 densities.
-- `androidTvApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml` — adaptive icon definition.
+## Launcher icons (TV, `androidTvApp`) — DONE
+- [x] `androidTvApp/src/androidMain/res/mipmap-{mdpi..xxxhdpi}/ic_launcher.png` — 80–320 px opaque RGB square (TV sizes), from icon-master-1024.
+- [x] `androidTvApp/src/androidMain/res/mipmap-{mdpi..xxxhdpi}/ic_launcher_foreground.png` — as phone.
+- [x] `androidTvApp/src/androidMain/res/mipmap-{mdpi..xxxhdpi}/ic_launcher_monochrome.png` — NEW, as phone.
+- [x] `androidTvApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml` — added `<monochrome>`.
 
-## Android TV banner (leanback launcher)
-- `androidTvApp/src/androidMain/res/drawable/tv_banner.png` — 320x180 TV home-screen banner (`android:banner` on `<application>` and the main activity).
+## Android TV banner — DONE
+- [x] `androidTvApp/src/androidMain/res/drawable/tv_banner.png` — 320x180 RGB: stacked lockup (3D mark over cream/amber wordmark) on indigo, kept inside the centred 180 px square Fire TV crops to.
 
-## Logos / wordmarks shown in the UI
-- `androidApp/src/androidMain/res/drawable/silo_wordmark.png` — 764x400 Silo wordmark; phone top bar (`MainAppTopBar.SiloWordmark`), sign-in/setup header (`AuthComponents`).
-- `androidTvApp/src/androidMain/res/drawable/silo_wordmark.xml` — vector wordmark; TV top menu bar (`TvTopMenuBar`, aspect hard-coded as 764/400), TV change-account screen.
-- `androidTvApp/src/androidMain/res/drawable/silo_mark.xml` — vector Silo mark; TV marquee setup steps (`TvMarqueeSetupSteps`).
-- `android-shared/src/androidMain/res/drawable-nodpi/silo_project_icon.png` — 256x256 Silo project icon; marquee server mark (`MarqueeServerMark`), shared by both apps.
-- Accessibility labels tied to the wordmark image: `contentDescription = "Silo"` in
-  `androidApp/.../ui/screens/auth/AuthComponents.kt` and `androidTvApp/.../ui/screens/servers/TvChangeAccountScreen.kt`.
-  Left as "Silo" because the image still shows the Silo wordmark; change to "CouchNight" together with the image.
+## Logos / wordmarks shown in the UI — DONE
+- [x] `androidApp/src/androidMain/res/drawable/silo_wordmark.png` — 764x400 RGBA: stacked lockup (3D mark over two-tone wordmark), transparent.
+- [x] `androidTvApp/src/androidMain/res/drawable/silo_wordmark.xml` — VectorDrawable on the same 764:400 canvas: flat amber play mark over the wordmark paths from `wordmark.svg`.
+- [x] `androidTvApp/src/androidMain/res/drawable/silo_mark.xml` — VectorDrawable: flat amber play mark (brand silhouette geometry), padded so the 46dp app-icon picture shows it at the launcher icon's proportion.
+- [x] `android-shared/src/androidMain/res/drawable-nodpi/silo_project_icon.png` — 256x256 RGBA rounded tile from icon-master-1024.
+- [x] Accessibility labels: "CouchNight" (done in pass 2; other wordmark images use `app_name`).
 
-## Notification icons
-- `androidApp/.../push/PushNotificationPresenter.kt` uses `R.mipmap.ic_launcher` as the push notification small icon, so it changes with the phone launcher icon (a dedicated monochrome notification icon would be better).
-- Downloads use the system `android.R.drawable.stat_sys_download` (not branded).
+## Notification icons — DONE
+- [x] `androidApp/src/androidMain/res/drawable-{mdpi..xxxhdpi}/ic_stat_couchnight.png` — NEW, white silhouette 24–96 px.
+- [x] `PushNotificationPresenter.kt` small icon `R.mipmap.ic_launcher` → `R.drawable.ic_stat_couchnight`.
+- Downloads use the system `stat_sys_download` (not branded).
 
 ## Splash / window background and colours
-- No dedicated splash image. `Theme.Silo` (`androidApp/.../res/values/themes.xml`, `androidTvApp/.../res/values/themes.xml`) uses plain `@color/dark_background`; the Android 12+ system splash shows the launcher icon.
-- `androidApp/src/androidMain/res/values/colors.xml`, `androidTvApp/src/androidMain/res/values/colors.xml` — `silo_blue*` brand colours and `silo_icon_background` (#010D9F, adaptive icon background).
-- Compose theme colours live in code (`SiloTheme`), not inventoried as assets.
+- [x] `silo_icon_background` (phone + TV `colors.xml`) `#010D9F` → `#1B0C35` (render background, a hair darker than brand indigo). Used only by the adaptive icon and the TV app-icon picture.
+- No dedicated splash image; the Android 12+ system splash shows the launcher icon, so it is CouchNight now.
+- PENDING (theme pass): `silo_blue*`, `dark_background` etc. in `colors.xml`, `Theme.Silo` in `res/values/themes.xml`, Compose `SiloTheme` (`androidApp/.../ui/theme/{Color,Theme,Type}.kt`, `androidTvApp/.../ui/theme/{Theme,Type}.kt`). Brand: indigo #1D1238, cream #FFF1DC, amber #FFA62B, Nunito.
 
 ## Repository / store assets
-- `assets/icon.png` — 256x256 project icon (repository/README).
-- `docs/screenshots/` — upstream screenshots showing Silo UI.
-- No Play Store listing metadata (fastlane `metadata/`) is checked in; store graphics will need to be created.
+- [x] `assets/icon.png` — 256x256 RGBA rounded tile, as `silo_project_icon.png`.
+- PENDING: `docs/screenshots/` — upstream screenshots of Silo UI; retake after a build.
+- PENDING: no Play/fastlane metadata in the repo. Ready art in `~/couchnight/brand/generated/android/play-store/` (icon-512, feature-graphic-1024x500, tv-banner-1280x720) for the Play listing.
