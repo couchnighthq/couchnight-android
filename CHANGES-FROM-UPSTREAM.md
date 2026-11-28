@@ -52,6 +52,7 @@ and re-sync. On an upstream merge, take upstream's copies and re-run the sync.
 - `android-shared/.../common/discovery/LanServerDiscovery.kt` — fallback name of a LAN server with no name "Silo" → "CouchNight".
 - `androidApp/.../ui/screens/auth/AuthComponents.kt` — logo accessibility label "Silo" → "CouchNight".
 - `androidTvApp/.../ui/screens/servers/TvChangeAccountScreen.kt` — logo accessibility label "Silo" → "CouchNight".
+- `androidApp/.../ui/screens/cast/SiloCastMiniBar.kt` — `SILO_TV_NAME` (name of a TV before it reports one) "Silo TV" → "CouchNight TV", matching the catalog.
 
 ## Fork-only files (not in upstream)
 - `CHANGES-FROM-UPSTREAM.md` — this file.
