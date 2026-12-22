@@ -86,11 +86,12 @@ The refresh above is replaced with the owner's per-slot Figma exports (couchnigh
 - `androidApp|androidTvApp/src/androidMain/res/mipmap-*/ic_launcher_foreground.png` — adaptive foreground export (432), downscaled.
 - `androidApp|androidTvApp/src/androidMain/res/mipmap-*/ic_launcher_background.png` — added: adaptive background export (432), downscaled.
 - `androidApp|androidTvApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml` — background `@color/silo_icon_background` → `@mipmap/ic_launcher_background` (the owner's background is a gradient). The colour stays: the TV app-icon picture uses it.
-- `androidApp|androidTvApp/src/androidMain/res/mipmap-*/ic_launcher_monochrome.png`, `androidApp/.../drawable-*/ic_stat_couchnight.png` — the one-colour flat mark export as a white alpha mask, downscaled.
-- `androidTvApp/src/androidMain/res/drawable/tv_banner.png` — the 320×180 Android TV banner export (horizontal lockup), as-is.
+- `androidApp|androidTvApp/src/androidMain/res/mipmap-*/ic_launcher_monochrome.png` — the Android themed icon export (432, white line art inside the 264 safe zone); xxxhdpi as-is, others downscaled.
+- `androidApp/src/androidMain/res/drawable-*/ic_stat_couchnight.png` — the notification icon export (96, white line art); xxxhdpi as-is, others downscaled.
+- `androidTvApp/src/androidMain/res/drawable/tv_banner.png` — the 320×180 Android TV + Fire TV banner export (stacked logo inside the centre 180×180), as-is.
 - `androidApp/src/androidMain/res/drawable/silo_wordmark.png` — the 764×400 phone app logo export, byte for byte.
 - `androidTvApp/src/androidMain/res/drawable/silo_wordmark.xml` — removed, replaced by `drawable-nodpi/silo_wordmark.png` (same resource name, the phone app logo export): the logo embeds the mark as a raster image, so it can't be a VectorDrawable.
 - `androidTvApp/src/androidMain/res/drawable/silo_mark.xml` — the owner's flat-mark SVG converted path for path (1024 viewport, cream strokes); the traced path is gone.
 - `android-shared/src/androidMain/res/drawable-nodpi/silo_project_icon.png`, `assets/icon.png` — App icon export downscaled to 256 (square; the UI clips it).
 - `androidTvApp/.../ui/theme/Spacing.kt` — comment: wordmark artwork source.
-- `androidTvApp/src/androidUnitTest/.../ui/theme/TvLauncherIconAssetsTest.kt` — the foreground bounds now match the owner's export (asserted to sit inside the 66dp safe zone). The Fire TV centred-square crop checks on the banner are removed, because the owner's banner is the horizontal lockup.
+- `androidTvApp/src/androidUnitTest/.../ui/theme/TvLauncherIconAssetsTest.kt` — the foreground bounds now match the owner's export (asserted to sit inside the 66dp safe zone). The banner tests, including the Fire TV centre-crop checks, are unchanged.

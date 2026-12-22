@@ -5,9 +5,10 @@
 > or converted without a visual change. Where a line below describes the earlier generated art
 > (cutout fractions, stacked banner, traced flat path, rounded tile), this note overrides it:
 > launcher icons = App icon export; adaptive foreground/background = the 432 adaptive exports
-> (background is now `@mipmap/ic_launcher_background`); monochrome + `ic_stat_couchnight` =
-> flat mark as a white mask; `tv_banner.png` = 320×180 banner export (horizontal lockup, wider
-> than the Fire TV centred square); `silo_wordmark.png` (phone) and TV
+> (background is now `@mipmap/ic_launcher_background`); monochrome = the themed-icon export
+> (432, white line art); `ic_stat_couchnight` = the notification icon export (96, white line
+> art); `tv_banner.png` = the Android TV + Fire TV banner export (stacked logo inside the
+> centre 180×180); `silo_wordmark.png` (phone) and TV
 > `drawable-nodpi/silo_wordmark.png` (replaces `silo_wordmark.xml`) = 764×400 phone app logo
 > export; TV `silo_mark.xml` = the owner's flat-mark SVG as a VectorDrawable;
 > `silo_project_icon.png` / `assets/icon.png` = App icon at 256, square.

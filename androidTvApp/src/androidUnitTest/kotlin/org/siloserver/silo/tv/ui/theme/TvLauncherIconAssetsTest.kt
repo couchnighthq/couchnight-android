@@ -123,11 +123,12 @@ class TvLauncherIconAssetsTest {
         }
         assertTrue(wordmarkPixels.size > 300, "TV banner must retain the cream CouchNight wordmark.")
         val wordmarkBounds = wordmarkPixels.pixelBounds()
-        // The banner is the owner's 320x180 export with the horizontal lockup, used as-is. It is
-        // wider than the centred 180 px square the earlier banner was fitted to for Fire TV; that
-        // trade-off is the owner's call, so the crop is no longer asserted here.
         assertTrue(
-            wordmarkBounds.width in 40..220 && wordmarkBounds.height in 10..90,
+            wordmarkBounds.minX >= 70 && wordmarkBounds.maxX <= 249,
+            "Wordmark must remain inside Fire TV's centered square crop: $wordmarkBounds",
+        )
+        assertTrue(
+            wordmarkBounds.width in 40..180 && wordmarkBounds.height in 10..90,
             "Wordmark must retain a complete, readable shape: $wordmarkBounds",
         )
         assertTrue(
@@ -137,7 +138,7 @@ class TvLauncherIconAssetsTest {
     }
 
     @Test
-    fun tvBannerKeepsTheColorMark() {
+    fun tvBannerKeepsColorMarkInsideTheFireTvSquareSafeArea() {
         val banner = ImageIO.read(File("src/androidMain/res/drawable/tv_banner.png"))
         val accentPixels = buildList {
             for (y in 0 until banner.height) {
@@ -151,6 +152,9 @@ class TvLauncherIconAssetsTest {
         }
 
         assertTrue(accentPixels.size > 100, "TV banner must retain the colorful CouchNight mark.")
+        val minX = accentPixels.minOf { it.first }
+        val maxX = accentPixels.maxOf { it.first }
+        assertTrue(minX >= 70 && maxX <= 250, "Color mark must fit inside Fire TV's centered square crop.")
     }
 }
 
