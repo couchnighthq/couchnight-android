@@ -70,3 +70,12 @@ Artwork replaced in place (same paths, names, sizes, PNG modes); see `BRANDING-A
 - `androidApp/src/androidMain/res/drawable-*/ic_stat_couchnight.png` — added notification icon.
 - `androidApp/.../push/PushNotificationPresenter.kt` — small icon → `R.drawable.ic_stat_couchnight` (upstream used the launcher mipmap).
 - `androidTvApp/src/androidUnitTest/.../ui/theme/TvLauncherIconAssetsTest.kt` — Silo-geometry assertions (tall mark with hollow centre, pure-white wordmark) changed to the CouchNight art (solid play mark, cream wordmark); Fire TV safe-area and opacity checks unchanged.
+
+## Brand refresh: "Projectionist head" mark (2026-12-21)
+Same files as the branding pass, contents replaced in place (same names, pixel sizes, PNG modes; vectors keep their canvases) with couchnight-brand `dist/assets` art: the plush play mark became the "Projectionist head" camera mark and the wordmark is one colour (cream).
+- `androidApp|androidTvApp/src/androidMain/res/mipmap-*/ic_launcher.png`, `ic_launcher_foreground.png`, `ic_launcher_monochrome.png` — new mark.
+- `androidTvApp/src/androidMain/res/drawable/tv_banner.png` — new stacked lockup.
+- `androidApp/src/androidMain/res/drawable/silo_wordmark.png` — new stacked lockup, cream wordmark.
+- `androidTvApp/src/androidMain/res/drawable/silo_wordmark.xml`, `silo_mark.xml` — flat camera mark path (`common/mark-flat.svg`); "Night" amber → cream.
+- `android-shared/src/androidMain/res/drawable-nodpi/silo_project_icon.png`, `assets/icon.png` — new icon tile.
+- `androidApp/src/androidMain/res/drawable-*/ic_stat_couchnight.png` — new mark silhouette.

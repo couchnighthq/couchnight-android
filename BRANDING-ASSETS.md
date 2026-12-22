@@ -1,6 +1,10 @@
 # Branding assets
 
-Status after the branding pass (2026-11-27). Every slot keeps upstream's path, file name, pixel size
+Status after the branding pass (2026-11-27), refreshed 2026-12-21 with the "Projectionist head"
+mark (camera body, amber-ringed lens) and one-colour cream wordmark from couchnight-brand
+`dist/assets`; the slot descriptions below that name the play mark, cushion or two-tone wordmark now
+hold the new art at the same sizes (adaptive foreground: transparent camera body, 64.5/108 of the
+canvas; TV vectors: flat camera path from `common/mark-flat.svg`). Every slot keeps upstream's path, file name, pixel size
 and PNG mode (RGB vs RGBA); only the contents changed. Source art: `~/couchnight/brand/generated/`
 (icon-master-1024, mark-cutout, mark silhouette, wordmark.svg, lockup-stacked). Paths are relative
 to the repo root. **UNBUILT**: verified statically only (XML parses, PNG sizes/modes match upstream).
