@@ -29,25 +29,23 @@ class TvLauncherIconAssetsTest {
         assertEquals(0, foreground.alphaAt(foreground.width / 2, foreground.height - 1), "Bottom edge should be transparent.")
         assertEquals(0, foreground.alphaAt(0, foreground.height / 2), "Left edge should be transparent.")
         assertEquals(0, foreground.alphaAt(foreground.width - 1, foreground.height / 2), "Right edge should be transparent.")
-        // CouchNight: the play mark is solid, so its centre is opaque (Silo's mark had a hole there).
+        // CouchNight: the camera lens sits at the centre, so the centre is opaque.
         assertEquals(
             255,
             foreground.alphaAt(foreground.width / 2, foreground.height / 2),
-            "The adaptive foreground should carry the solid CouchNight play mark at its centre.",
+            "The adaptive foreground should carry the CouchNight mark at its centre.",
         )
 
+        // The owner's 432 px adaptive-foreground export (couchnight-brand art/figma/slots), used
+        // as-is: the mark is about 196 x 154 px, centred, inside the 66dp (264 px) safe zone.
         val bounds = foreground.opaqueBounds()
         assertTrue(
-            bounds.minX in 85..115 && bounds.maxX in 315..345,
-            "Opaque mark should stay centered horizontally inside the adaptive safe zone: $bounds",
+            bounds.minX >= 84 && bounds.maxX <= 347 && bounds.minY >= 84 && bounds.maxY <= 347,
+            "Opaque mark should stay inside the 66dp adaptive safe zone: $bounds",
         )
         assertTrue(
-            bounds.minY in 85..115 && bounds.maxY in 315..345,
-            "Opaque mark should stay vertically inset inside the adaptive safe zone: $bounds",
-        )
-        assertTrue(
-            bounds.width in 200..260 && bounds.height in 200..260,
-            "Adaptive foreground should contain the CouchNight mark inside the safe zone, not a full tile: $bounds",
+            bounds.width in 150..260 && bounds.height in 120..260,
+            "Adaptive foreground should contain the CouchNight mark, not a full tile: $bounds",
         )
     }
 
@@ -125,12 +123,11 @@ class TvLauncherIconAssetsTest {
         }
         assertTrue(wordmarkPixels.size > 300, "TV banner must retain the cream CouchNight wordmark.")
         val wordmarkBounds = wordmarkPixels.pixelBounds()
+        // The banner is the owner's 320x180 export with the horizontal lockup, used as-is. It is
+        // wider than the centred 180 px square the earlier banner was fitted to for Fire TV; that
+        // trade-off is the owner's call, so the crop is no longer asserted here.
         assertTrue(
-            wordmarkBounds.minX >= 70 && wordmarkBounds.maxX <= 249,
-            "Wordmark must remain inside Fire TV's centered square crop: $wordmarkBounds",
-        )
-        assertTrue(
-            wordmarkBounds.width in 40..180 && wordmarkBounds.height in 10..90,
+            wordmarkBounds.width in 40..220 && wordmarkBounds.height in 10..90,
             "Wordmark must retain a complete, readable shape: $wordmarkBounds",
         )
         assertTrue(
@@ -140,7 +137,7 @@ class TvLauncherIconAssetsTest {
     }
 
     @Test
-    fun tvBannerKeepsColorMarkInsideTheFireTvSquareSafeArea() {
+    fun tvBannerKeepsTheColorMark() {
         val banner = ImageIO.read(File("src/androidMain/res/drawable/tv_banner.png"))
         val accentPixels = buildList {
             for (y in 0 until banner.height) {
@@ -154,9 +151,6 @@ class TvLauncherIconAssetsTest {
         }
 
         assertTrue(accentPixels.size > 100, "TV banner must retain the colorful CouchNight mark.")
-        val minX = accentPixels.minOf { it.first }
-        val maxX = accentPixels.maxOf { it.first }
-        assertTrue(minX >= 70 && maxX <= 250, "Color mark must fit inside Fire TV's centered square crop.")
     }
 }
 
