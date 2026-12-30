@@ -29,25 +29,23 @@ class TvLauncherIconAssetsTest {
         assertEquals(0, foreground.alphaAt(foreground.width / 2, foreground.height - 1), "Bottom edge should be transparent.")
         assertEquals(0, foreground.alphaAt(0, foreground.height / 2), "Left edge should be transparent.")
         assertEquals(0, foreground.alphaAt(foreground.width - 1, foreground.height / 2), "Right edge should be transparent.")
-        // CouchNight: the play mark is solid, so its centre is opaque (Silo's mark had a hole there).
+        // CouchNight: the camera lens sits at the centre, so the centre is opaque.
         assertEquals(
             255,
             foreground.alphaAt(foreground.width / 2, foreground.height / 2),
-            "The adaptive foreground should carry the solid CouchNight play mark at its centre.",
+            "The adaptive foreground should carry the CouchNight mark at its centre.",
         )
 
+        // The owner's 432 px adaptive-foreground export (couchnight-brand art/figma/slots), used
+        // as-is: the mark is about 196 x 154 px, centred, inside the 66dp (264 px) safe zone.
         val bounds = foreground.opaqueBounds()
         assertTrue(
-            bounds.minX in 85..115 && bounds.maxX in 315..345,
-            "Opaque mark should stay centered horizontally inside the adaptive safe zone: $bounds",
+            bounds.minX >= 84 && bounds.maxX <= 347 && bounds.minY >= 84 && bounds.maxY <= 347,
+            "Opaque mark should stay inside the 66dp adaptive safe zone: $bounds",
         )
         assertTrue(
-            bounds.minY in 85..115 && bounds.maxY in 315..345,
-            "Opaque mark should stay vertically inset inside the adaptive safe zone: $bounds",
-        )
-        assertTrue(
-            bounds.width in 200..260 && bounds.height in 200..260,
-            "Adaptive foreground should contain the CouchNight mark inside the safe zone, not a full tile: $bounds",
+            bounds.width in 150..260 && bounds.height in 120..260,
+            "Adaptive foreground should contain the CouchNight mark, not a full tile: $bounds",
         )
     }
 
